@@ -5,23 +5,28 @@ using Zenject;
 using Unity.VisualScripting;
 using System;
 
-public class RandomGenerator : MonoBehaviour
+public class RandomGenerator : MonoBehaviour, IRandomGenerator
 {
+    private DiContainer _container;
     private IPlayerField field;
     [SerializeField] private GameObject buildingPrefab;
     private List<Cage> cages;
     private List<Cage> emptyCages;
     private Cage cageForBuilding;
-    private IBuildingMover _buildingMover;
+
+
+ 
 
     [Inject]
 
-    private void Construct(IPlayerField playerField, IBuildingMover buildingMover)
+    private void Construct(IPlayerField playerField, IBuildingMover buildingMover, DiContainer diContainer)
     {
 
         field = playerField;
-        _buildingMover = buildingMover;
+        _container = diContainer;
     }
+
+    public 
     
     void Start()
     {
@@ -65,12 +70,15 @@ public class RandomGenerator : MonoBehaviour
         }
        
     }
-    private void createBuilding()
+    public void createBuilding()
     {
+        print(_container);
+        print(buildingPrefab);
+        print(cageForBuilding);
 
-        GameObject building = Instantiate(buildingPrefab, cageForBuilding.transform.position - new Vector3(0, 0, .1f), Quaternion.identity);
+        GameObject building = _container.InstantiatePrefab(buildingPrefab, cageForBuilding.transform.position - new Vector3(0, 0, .1f), Quaternion.identity, null);
         building.transform.SetParent(cageForBuilding.transform.parent, true);
-        _buildingMover.AddBuildingToList(building.GetComponent<Building>());
+    
         cageForBuilding.SetEmpty(false);
         int rand = UnityEngine.Random.Range(0, 3);
         string type = "ArcherTower";

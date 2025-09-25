@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 using Zenject;
 public class Building : MonoBehaviour
 {
@@ -11,12 +12,23 @@ public class Building : MonoBehaviour
     [SerializeField] private bool isMovable;
     [SerializeField] private bool isMergable;
     [SerializeField] private GameObject shine;
+    private IBuildingMover buildMover;
     public event Action<Building> OnTouched;
 
 
 
-  
+    [Inject]
 
+    private void Construct(IBuildingMover mover)
+    {
+
+        buildMover = mover;
+    }
+
+    private void Start()
+    {
+        buildMover.AddBuildingToList(this);
+    }
     public void SetType(string type)
     {
         id = type;

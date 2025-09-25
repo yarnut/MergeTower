@@ -78,34 +78,38 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
 
     private void checkDropPosition()
     {
-        bool droppedClose = false;
-        Building buildingToMerge = new Building();
-        float buildingWidth = activeBuilding.GetComponent<SpriteRenderer>().size.x * activeBuilding.transform.localScale.x;
-        float buildingHeight = activeBuilding.GetComponent<SpriteRenderer>().size.y * activeBuilding.transform.localScale.y;
-        float minDist = buildingWidth/2;
-        if(buildingHeight < buildingWidth)
+        if (activeBuilding)
         {
-            minDist = buildingHeight/2;
-        }
-        foreach (Building b in buildingsToMerge)
-        {
-            if(Vector2.Distance(b.transform.localPosition, activeBuilding.transform.localPosition) <= minDist)
+            bool droppedClose = false;
+            Building buildingToMerge = new Building();
+            float buildingWidth = activeBuilding.GetComponent<SpriteRenderer>().size.x * activeBuilding.transform.localScale.x;
+            float buildingHeight = activeBuilding.GetComponent<SpriteRenderer>().size.y * activeBuilding.transform.localScale.y;
+            float minDist = buildingWidth / 2;
+            if (buildingHeight < buildingWidth)
             {
-                droppedClose = true;
-                buildingToMerge = b;
-                break;
+                minDist = buildingHeight / 2;
+            }
+            foreach (Building b in buildingsToMerge)
+            {
+                if (Vector2.Distance(b.transform.localPosition, activeBuilding.transform.localPosition) <= minDist)
+                {
+                    droppedClose = true;
+                    buildingToMerge = b;
+                    break;
+                }
+            }
+            if (droppedClose)
+            {
+                MergeBuildings(activeBuilding, buildingToMerge);
+            }
+            else
+            {
+                MoveToStartPoint();
+                DeactivateBuilding();
+
             }
         }
-        if (droppedClose)
-        {
-            MergeBuildings(activeBuilding, buildingToMerge);
-        }
-        else
-        {
-            MoveToStartPoint();
-            DeactivateBuilding();
-            
-        }
+
     }
 
     private void MergeBuildings(Building aBuilding, Building bBuilding)

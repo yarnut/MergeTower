@@ -278,6 +278,7 @@ MonoBehaviour:
   playerFieldGenerator: {fileID: 234433983}
   playerField: {fileID: 234433985}
   buildingMover: {fileID: 1142304082}
+  generator: {fileID: 1868460231}
 --- !u!1 &234433981
 GameObject:
   m_ObjectHideFlags: 0

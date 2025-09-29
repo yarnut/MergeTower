@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using Zenject;
-using Unity.VisualScripting;
-using System;
+
 
 public class RandomGenerator : MonoBehaviour, IRandomGenerator
 {
@@ -14,71 +13,57 @@ public class RandomGenerator : MonoBehaviour, IRandomGenerator
     private List<Cage> emptyCages;
     private Cage cageForBuilding;
 
-
- 
-
     [Inject]
 
     private void Construct(IPlayerField playerField, IBuildingMover buildingMover, DiContainer diContainer)
     {
-
         field = playerField;
         _container = diContainer;
     }
 
-    public 
-    
-    void Start()
+    private void Start()
     {
         cages = field.GetCages();
-        StartCoroutine(generateBuilding());
-
+        StartCoroutine(GenerateBuilding());
     }
 
-    IEnumerator generateBuilding()
+    IEnumerator GenerateBuilding()
     {
         yield return new WaitForSeconds(2f);
-        findEmptyCages();
-        findPlace();
+        FindEmptyCages();
+        FindPlace();
     }
   
-    private void findEmptyCages()
+    private void FindEmptyCages()
     {
         emptyCages = new List<Cage>();
-
         foreach(Cage cage in cages)
         {
-            if (cage.IsEmpty)
+            if (cage.IsEmpty())
             {
                 emptyCages.Add(cage);
             }
         }
-
     }
-    private void findPlace()
+
+    private void FindPlace()
     {
         if(emptyCages.Count > 0)
         {
             int rand = UnityEngine.Random.Range(0, emptyCages.Count);
             cageForBuilding = emptyCages[rand];
-            createBuilding();
+            CreateBuilding();
         }
         else
         {
-            print("field is full");
-            StartCoroutine(generateBuilding());
+            StartCoroutine(GenerateBuilding());
         }
-       
     }
-    public void createBuilding()
-    {
-        print(_container);
-        print(buildingPrefab);
-        print(cageForBuilding);
 
+    public void CreateBuilding()
+    {
         GameObject building = _container.InstantiatePrefab(buildingPrefab, cageForBuilding.transform.position - new Vector3(0, 0, .1f), Quaternion.identity, null);
         building.transform.SetParent(cageForBuilding.transform.parent, true);
-    
         cageForBuilding.SetEmpty(false);
         int rand = UnityEngine.Random.Range(0, 3);
         string type = "ArcherTower";
@@ -97,8 +82,7 @@ public class RandomGenerator : MonoBehaviour, IRandomGenerator
                 break;
 
         }
-
         building.GetComponent<Building>().SetType(type);
-        StartCoroutine(generateBuilding());
+        StartCoroutine(GenerateBuilding());
     }
 }

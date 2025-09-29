@@ -2,5 +2,5 @@ using UnityEngine;
 
 public interface IRandomGenerator
 {
-    public void createBuilding();
+    public void CreateBuilding();
 }

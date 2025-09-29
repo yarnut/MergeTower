@@ -9,24 +9,24 @@ public class PlayerFieldGenerator : MonoBehaviour, IPlayerFieldGenerator
     private float cageDistance;
     private float cageWidth;
     private float cageHeight;
+    public event Action OnCagesGenerated;
 
-    public event Action CagesGenerated;
-
-    void Start()
+    private void Start()
     {
         cageWidth = cagePrefab.GetComponent<SpriteRenderer>().size.x * cagePrefab.transform.localScale.x;
         cageHeight = cagePrefab.GetComponent<SpriteRenderer>().size.y * cagePrefab.transform.localScale.y;
         cageDistance = cageWidth * .05f;
-        GenerateCages(calculateStartPoint());
+        GenerateCages(CalculateStartPoint());
     }
 
-    private Vector3 calculateStartPoint()
+    private Vector3 CalculateStartPoint()
     {
         
         float startX = (cageWidth * columns + cageDistance * (columns - 1)) / -2 + cageWidth / 2;
         float startY = (cageHeight * rows + cageDistance * (rows - 1)) / 2 - cageHeight / 2;
-        return new Vector3 (startX, startY, transform.localPosition.z - .1f);
+        return new Vector3(startX, startY, transform.localPosition.z - .1f);
     }
+
     private void GenerateCages(Vector3 startPoint)
     {
         for(int i = 0; i < rows; i++)
@@ -38,10 +38,6 @@ public class PlayerFieldGenerator : MonoBehaviour, IPlayerFieldGenerator
                 cage.transform.SetParent(transform, true);
             }
         }
-        CagesGenerated.Invoke();
-    }
-    void Update()
-    {
-        
+        OnCagesGenerated.Invoke();
     }
 }

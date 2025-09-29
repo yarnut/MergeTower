@@ -4,23 +4,21 @@ public class PlayerFieldMediator
 {
     private IPlayerFieldGenerator _fieldGenerator;
     private IPlayerField _field;
+
     public PlayerFieldMediator(IPlayerFieldGenerator playerFieldGenerator, IPlayerField field)
     {
         _fieldGenerator = playerFieldGenerator;
         _field = field;
         Start();
     }
-    void Start()
+
+    private void Start()
     {
-
-        _fieldGenerator.CagesGenerated += updateCagesList;
-
+        _fieldGenerator.OnCagesGenerated += UpdateCagesList;
     }
 
-    private void updateCagesList()
+    private void UpdateCagesList()
     {
         _field.OnCagesCreated();
-
     }
-
 }

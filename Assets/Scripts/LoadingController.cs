@@ -3,20 +3,19 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 public class LoadingController : MonoBehaviour
 {
-    void Start()
+    private void Start()
     {
-        StartCoroutine(waitForLoading(1f));
+        StartCoroutine(WaitForLoading(1f));
     }
 
-    IEnumerator waitForLoading(float time)
+    IEnumerator WaitForLoading(float time)
     {
         yield return new WaitForSeconds(time);
         ShowMainScene();
     }
 
-    void ShowMainScene()
+    private void ShowMainScene()
     {
         SceneManager.LoadScene("SampleScene");
     }
-
 }

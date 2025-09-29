@@ -2,7 +2,5 @@ using System;
 
 public interface IPlayerFieldGenerator
 {
-    public event Action CagesGenerated;
-
-
+    public event Action OnCagesGenerated;
 }

@@ -15,13 +15,10 @@ public class Building : MonoBehaviour
     private IBuildingMover buildMover;
     public event Action<Building> OnTouched;
 
-
-
     [Inject]
 
     private void Construct(IBuildingMover mover)
     {
-
         buildMover = mover;
     }
 
@@ -29,21 +26,17 @@ public class Building : MonoBehaviour
     {
         buildMover.AddBuildingToList(this);
     }
+
     public void SetType(string type)
     {
         id = type;
         SetView();
     }
 
-    public string GetType()
-    {
-        return id;
-    }
+    public string GetBuildingType() => id;
 
-    public int GetLevel()
-    {
-        return level;
-    }
+    public int GetLevel() => level;
+
     void SetView()
     {
         SpriteRenderer renderer = GetComponent<SpriteRenderer>();

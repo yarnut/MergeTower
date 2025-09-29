@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class BuildingsMover : MonoBehaviour, IBuildingMover
 {
@@ -10,6 +8,7 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
     [SerializeField] private Building activeBuilding;
     private Vector3 activeBuildingStartPos;
     private bool touched = false;
+
     public void AddBuildingToList(Building building)
     {
         buildings.Add(building);
@@ -47,7 +46,6 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         {
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
             Vector2 mousePos = mouseRay.origin;
-            
             activeBuilding.transform.position = new Vector3(mousePos.x, mousePos.y, activeBuilding.transform.position.z);
         }
     }
@@ -64,8 +62,6 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
             buildingsToMerge = null;
             activeBuilding = null;
         }
-  
-
     }
 
     private void MoveToStartPoint()
@@ -76,7 +72,7 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         }
     }
 
-    private void checkDropPosition()
+    private void CheckDropPosition()
     {
         if (activeBuilding)
         {
@@ -109,7 +105,6 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
 
             }
         }
-
     }
 
     private void MergeBuildings(Building aBuilding, Building bBuilding)
@@ -124,6 +119,7 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         Destroy(bBuilding.gameObject);
         DeactivateBuilding();
     }
+
     private void Update()
     {
         if(Input.touchCount > 0)
@@ -134,8 +130,7 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         if(Input.GetMouseButtonUp(0) || (Input.touchCount == 0 && touched))
         {
             touched = false;
-            checkDropPosition();
+            CheckDropPosition();
         }
     }
-
 }

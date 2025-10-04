@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
+using Zenject;
 
 public class BuildingsMover : MonoBehaviour, IBuildingMover
 {
@@ -8,6 +11,15 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
     [SerializeField] private Building activeBuilding;
     private Vector3 activeBuildingStartPos;
     private bool touched = false;
+    private IPlayerField field;
+    private List<Cage> placesForBuilding;
+
+    [Inject]
+
+    private void Construct(IPlayerField playerField)
+    {
+        field = playerField;
+    }
 
     public void AddBuildingToList(Building building)
     {
@@ -29,7 +41,7 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         buildingsToMerge = new List<Building>();
         foreach(Building b in buildings)
         {
-            if(b.GetType() == building.GetType() && b.GetLevel() == building.GetLevel() && building != b)
+            if(b.GetBuildingType() == building.GetBuildingType() && b.GetLevel() == building.GetLevel() && building != b && b.GetLevel() < 4)
             {
                 buildingsToMerge.Add(b);
                 b.SetMergable(true);
@@ -38,6 +50,10 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         building.SetMovable(true);
         activeBuilding = building;
         activeBuildingStartPos = activeBuilding.transform.position;
+        foreach(Cage cage in building.GetComponent<BuildingCoordinator>().GetHoldingPlaces())
+        {
+            cage.SetEmpty(true);
+        }
     }
 
     private void MoveBuilding()
@@ -46,12 +62,64 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         {
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
             Vector2 mousePos = mouseRay.origin;
-            activeBuilding.transform.position = new Vector3(mousePos.x, mousePos.y, activeBuilding.transform.position.z);
+            activeBuilding.GetComponent<BuildingCoordinator>().SetPositionRelativeSprite(new Vector3(mousePos.x, mousePos.y, activeBuilding.transform.position.z));
+            CheckCloseCage();
+        }
+    }
+
+    private void CheckCloseCage()
+    {
+        Transform zeroCage = activeBuilding.GetComponent<BuildingCoordinator>().GetZeroCage();
+        float minDist = field.GetCages()[0].GetComponent<SpriteRenderer>().size.x * field.GetCages()[0].transform.lossyScale.x;
+        placesForBuilding = new List<Cage>();
+        field.UnShineAllCages();
+        Cage cageToCheck = new Cage();
+        bool cageFound = false;
+        foreach (Cage cage in field.GetCages())
+        {
+            if(Vector2.Distance(zeroCage.position, cage.transform.position) < minDist && cage.IsEmpty())
+            {
+                minDist = Vector2.Distance(zeroCage.position, cage.transform.position);
+                cageToCheck = cage;
+                cageFound = true;
+            }
+        }
+        if (cageFound)
+        {
+            CheckPlaceForBuilding(zeroCage, cageToCheck);
+        }
+    }
+
+    private void CheckPlaceForBuilding(Transform zeroCage, Cage closeCage)
+    {
+        
+        List<Cage> places = new List<Cage>();
+        foreach(Cage cage in activeBuilding.GetComponent<BuildingCoordinator>().GetAdditionalCages())
+        {
+            if (closeCage.GetXCoord() + cage.GetXCoord() < field.GetWidth() && closeCage.GetYCoord() + cage.GetYCoord() < field.GetHeight())
+            {
+                Cage checkingCage = field.GetCageByCoords(closeCage.GetXCoord() + cage.GetXCoord(), closeCage.GetYCoord() + cage.GetYCoord());
+                if (checkingCage.IsEmpty())
+                {
+                    places.Add(checkingCage);
+                }
+            }
+        }
+        if (places.Count == activeBuilding.GetComponent<BuildingCoordinator>().GetAdditionalCages().Count)
+        {
+            placesForBuilding.Add(closeCage);
+            foreach (Cage place in places)
+            {
+                placesForBuilding.Add(place);
+                place.SetShine(true);
+            }
+            closeCage.SetShine(true);
         }
     }
 
     private void DeactivateBuilding()
     {
+        field.UnShineAllCages();
         if (activeBuilding)
         {
             activeBuilding.SetMovable(false);
@@ -69,6 +137,10 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         if (activeBuilding)
         {
             activeBuilding.transform.position = activeBuildingStartPos;
+            foreach (Cage cage in activeBuilding.GetComponent<BuildingCoordinator>().GetHoldingPlaces())
+            {
+                cage.SetEmpty(false);
+            }
         }
     }
 
@@ -78,16 +150,10 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         {
             bool droppedClose = false;
             Building buildingToMerge = new Building();
-            float buildingWidth = activeBuilding.GetComponent<SpriteRenderer>().size.x * activeBuilding.transform.localScale.x;
-            float buildingHeight = activeBuilding.GetComponent<SpriteRenderer>().size.y * activeBuilding.transform.localScale.y;
-            float minDist = buildingWidth / 2;
-            if (buildingHeight < buildingWidth)
-            {
-                minDist = buildingHeight / 2;
-            }
+            float minDist = field.GetCages()[0].GetComponent<SpriteRenderer>().size.x * field.GetCages()[0].transform.lossyScale.x / 2f;
             foreach (Building b in buildingsToMerge)
             {
-                if (Vector2.Distance(b.transform.localPosition, activeBuilding.transform.localPosition) <= minDist)
+                if (Vector2.Distance(b.GetComponent<BuildingCoordinator>().GetZeroCage().transform.position, activeBuilding.GetComponent<BuildingCoordinator>().GetZeroCage().transform.position) <= minDist)
                 {
                     droppedClose = true;
                     buildingToMerge = b;
@@ -98,25 +164,36 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
             {
                 MergeBuildings(activeBuilding, buildingToMerge);
             }
+            else if (placesForBuilding.Count > 0)
+            {
+                field.UnShineAllCages();
+                activeBuilding.transform.position = placesForBuilding[0].transform.position;
+                activeBuilding.transform.parent = placesForBuilding[0].transform;
+                List<Cage> holdingPlaces = new List<Cage>();
+                foreach(Cage place in placesForBuilding)
+                {
+                    place.SetEmpty(false);
+                    holdingPlaces.Add(place);
+                }
+                activeBuilding.GetComponent<BuildingCoordinator>().SetHoldingPlaces(holdingPlaces);
+            }
             else
             {
                 MoveToStartPoint();
-                DeactivateBuilding();
-
             }
+            DeactivateBuilding();
         }
     }
 
     private void MergeBuildings(Building aBuilding, Building bBuilding)
     {
-        if (buildingsToMerge.Contains(bBuilding))
+        if (buildingsToMerge.Contains(aBuilding))
         {
-            buildingsToMerge.Remove(bBuilding);
+            buildingsToMerge.Remove(aBuilding);
         }
-        RemoveBuildingFromList(bBuilding);
-        aBuilding.transform.localPosition = bBuilding.transform.localPosition;
-        aBuilding.LevelUp();
-        Destroy(bBuilding.gameObject);
+        RemoveBuildingFromList(aBuilding);
+        bBuilding.LevelUp();
+        Destroy(aBuilding.gameObject);
         DeactivateBuilding();
     }
 

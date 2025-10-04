@@ -4,8 +4,8 @@ using UnityEngine;
 public class PlayerFieldGenerator : MonoBehaviour, IPlayerFieldGenerator
 {
     [SerializeField] private GameObject cagePrefab;
-    private int columns = 7;
-    private int rows = 9;
+    private int columns;
+    private int rows;
     private float cageDistance;
     private float cageWidth;
     private float cageHeight;
@@ -13,6 +13,8 @@ public class PlayerFieldGenerator : MonoBehaviour, IPlayerFieldGenerator
 
     private void Start()
     {
+        columns = GetComponent<PlayerField>().GetWidth();
+        rows = GetComponent<PlayerField>().GetHeight();
         cageWidth = cagePrefab.GetComponent<SpriteRenderer>().size.x * cagePrefab.transform.localScale.x;
         cageHeight = cagePrefab.GetComponent<SpriteRenderer>().size.y * cagePrefab.transform.localScale.y;
         cageDistance = cageWidth * .05f;
@@ -36,6 +38,7 @@ public class PlayerFieldGenerator : MonoBehaviour, IPlayerFieldGenerator
                 Vector3 pos = new Vector3(startPoint.x + h * (cageWidth + cageDistance), startPoint.y - i * (cageHeight + cageDistance), startPoint.z);
                 GameObject cage = Instantiate(cagePrefab, pos, Quaternion.identity);
                 cage.transform.SetParent(transform, true);
+                cage.GetComponent<Cage>().SetCoordinates(h, i);
             }
         }
         OnCagesGenerated.Invoke();

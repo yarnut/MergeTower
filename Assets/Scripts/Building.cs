@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
+using System.Collections.Generic;
 using Zenject;
 public class Building : MonoBehaviour
 {
@@ -12,8 +12,13 @@ public class Building : MonoBehaviour
     [SerializeField] private bool isMovable;
     [SerializeField] private bool isMergable;
     [SerializeField] private GameObject shine;
+    [SerializeField] private bool onBase;
     private IBuildingMover buildMover;
     public event Action<Building> OnTouched;
+    [SerializeField] private Vector3 lowScale;
+    [SerializeField] private Vector3 highScale;
+    [SerializeField] private List<Sprite> levelSprites;
+    [SerializeField] private SpriteRenderer buildingSprite;
 
     [Inject]
 
@@ -25,6 +30,23 @@ public class Building : MonoBehaviour
     private void Start()
     {
         buildMover.AddBuildingToList(this);
+        lowScale = transform.localScale;
+        highScale = new Vector3(lowScale.x / .8f, lowScale.y / .8f, lowScale.z);
+    }
+
+    public void SetHighScale(bool high)
+    {
+        if (transform.parent.gameObject.tag == "spawn")
+        {
+            if (high)
+            {
+                transform.localScale = highScale;
+            }
+            else
+            {
+                transform.localScale = lowScale;
+            }
+        }
     }
 
     public void SetType(string type)
@@ -36,6 +58,13 @@ public class Building : MonoBehaviour
     public string GetBuildingType() => id;
 
     public int GetLevel() => level;
+
+    public bool GetOnBase() => onBase;
+
+    public void SetOnBase(bool isOnBase)
+    {
+        onBase = isOnBase;
+    }
 
     void SetView()
     {
@@ -58,6 +87,14 @@ public class Building : MonoBehaviour
     {
         isMovable = movable;
         SetShine();
+        if (movable)
+        {
+            SetHighScale(true);
+        }
+        else
+        {
+            SetHighScale(false);   
+        }
     }
 
     public void SetMergable(bool mergable)
@@ -86,6 +123,16 @@ public class Building : MonoBehaviour
     public void LevelUp()
     {
         level += 1;
-        levelText.text = level.ToString();
+        SetSprite();
+    }
+
+    private void SetSprite()
+    {
+        buildingSprite.sprite = levelSprites[level - 1];
+    }
+
+    private void OnDestroy()
+    {
+        buildMover?.RemoveBuildingFromList(this);
     }
 }

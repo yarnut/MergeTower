@@ -24,7 +24,7 @@ public class RandomGenerator : MonoBehaviour, IRandomGenerator
     private void Start()
     {
         cages = field.GetCages();
-        StartCoroutine(GenerateBuilding());
+     //   StartCoroutine(GenerateBuilding());
     }
 
     IEnumerator GenerateBuilding()

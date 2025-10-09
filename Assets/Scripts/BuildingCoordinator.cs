@@ -20,6 +20,8 @@ public class BuildingCoordinator : MonoBehaviour
 
     public List<Cage> GetAdditionalCages() => additionalCages;
 
+    public Transform GetSprite() => sprite;
+
     public void SetLocalPositionRelativeSprite(Vector3 pos)
     {
         transform.localPosition = pos - new Vector3(sprite.localPosition.x * transform.localScale.x, sprite.localPosition.y * transform.localScale.y, 0);

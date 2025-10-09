@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using Zenject;
+using System.Collections;
 public class Building : MonoBehaviour
 {
     [SerializeField] private string id;
@@ -13,6 +14,7 @@ public class Building : MonoBehaviour
     [SerializeField] private bool isMergable;
     [SerializeField] private GameObject shine;
     [SerializeField] private bool onBase;
+    [SerializeField] private Transform _spawn;
     private IBuildingMover buildMover;
     public event Action<Building> OnTouched;
     [SerializeField] private Vector3 lowScale;
@@ -61,9 +63,24 @@ public class Building : MonoBehaviour
 
     public bool GetOnBase() => onBase;
 
-    public void SetOnBase(bool isOnBase)
+    public Transform GetSpawn() => _spawn;
+
+    public void SetOnBase(bool isOnBase, Transform spawn)
     {
+        if (onBase && !isOnBase)
+        {
+            _spawn.GetComponent<Cage>().SetEmpty(true);
+        }
+        else if(onBase && isOnBase)
+        {
+            _spawn.GetComponent<Cage>().SetEmpty(false);
+        }
         onBase = isOnBase;
+        _spawn = spawn;
+        if (onBase)
+        {
+            spawn.GetComponent<Cage>().SetEmpty(false);
+        }
     }
 
     void SetView()
@@ -90,10 +107,12 @@ public class Building : MonoBehaviour
         if (movable)
         {
             SetHighScale(true);
+            transform.position = transform.position - new Vector3(0, 0, 1f);
         }
         else
         {
-            SetHighScale(false);   
+            SetHighScale(false);
+            transform.position = new Vector3(transform.position.x, transform.position.y, transform.parent.position.z - .1f);
         }
     }
 
@@ -120,10 +139,41 @@ public class Building : MonoBehaviour
         OnTouched.Invoke(this);
     }
 
+    
     public void LevelUp()
     {
         level += 1;
         SetSprite();
+        StartCoroutine(AnimateLevelUp());
+    }
+
+    IEnumerator AnimateLevelUp()
+    {
+        float totalTime = .15f;
+        float currentTime = 0;
+        Vector3 currentScale = buildingSprite.transform.localScale;
+        Vector3 targetScale = new Vector3(currentScale.x * .8f, currentScale.y / .8f, currentScale.z);
+        while(currentTime < totalTime)
+        {
+            currentTime += Time.deltaTime;
+            buildingSprite.transform.localScale = Vector3.Lerp(currentScale, targetScale, currentTime / totalTime);
+            yield return null;
+        }
+        StartCoroutine(ReturnNormalScale());
+    }
+
+    IEnumerator ReturnNormalScale()
+    {
+        float totalTime = .15f;
+        float currentTime = 0;
+        Vector3 currentScale = buildingSprite.transform.localScale;
+        Vector3 targetScale = new Vector3(currentScale.x / .8f, currentScale.y * .8f, currentScale.z);
+        while (currentTime < totalTime)
+        {
+            currentTime += Time.deltaTime;
+            buildingSprite.transform.localScale = Vector3.Lerp(currentScale, targetScale, currentTime / totalTime);
+            yield return null;
+        }
     }
 
     private void SetSprite()
@@ -134,5 +184,10 @@ public class Building : MonoBehaviour
     private void OnDestroy()
     {
         buildMover?.RemoveBuildingFromList(this);
+    }
+
+    public void OnPointerDown() 
+    {
+        OnTouched.Invoke(this);
     }
 }

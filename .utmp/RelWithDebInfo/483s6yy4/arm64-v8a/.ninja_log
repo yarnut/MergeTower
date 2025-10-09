@@ -1,0 +1,12 @@
+# ninja log v5
+22	11976	7812978545840110	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	fdf4e106dab00861
+11	12125	7812978546974950	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	398dcd6834dc570
+7	12480	7812978550552725	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	75ed5c0e78114b87
+14	12630	7812978552071803	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	670420a657f85c5f
+12480	13728	7812978562655283	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	cc2fa98a65922554
+18	14362	7812978569321177	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	76f4efe82b0898c9
+2	16344	7812978589474932	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	561ba37e436033ce
+13729	16951	7812978591308965	D:/MergeTower/MergeTower/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/483s6yy4/obj/arm64-v8a/libswappywrapper.so	94898aa26d9efff9
+11990	22148	7812978646896996	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	e35c476dcc38da03
+12126	23477	7812978660324759	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	46a78eb204260535
+23480	25204	7812978674344107	D:/MergeTower/MergeTower/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/483s6yy4/obj/arm64-v8a/libgame.so	1bfc38bf46326d18

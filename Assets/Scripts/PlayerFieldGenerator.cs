@@ -25,7 +25,7 @@ public class PlayerFieldGenerator : MonoBehaviour, IPlayerFieldGenerator
     {
         
         float startX = (cageWidth * columns + cageDistance * (columns - 1)) / -2 + cageWidth / 2;
-        float startY = (cageHeight * rows + cageDistance * (rows - 1)) / 2 - cageHeight / 2;
+        float startY = (cageHeight * rows + cageDistance * (rows - 1)) / 2 - cageHeight / 2 + .7f;
         return new Vector3(startX, startY, transform.localPosition.z - .1f);
     }
 
@@ -35,7 +35,7 @@ public class PlayerFieldGenerator : MonoBehaviour, IPlayerFieldGenerator
         {
             for(int h = 0; h < columns; h++)
             {
-                Vector3 pos = new Vector3(startPoint.x + h * (cageWidth + cageDistance), startPoint.y - i * (cageHeight + cageDistance), startPoint.z);
+                Vector3 pos = new Vector3(startPoint.x + h * (cageWidth + cageDistance), startPoint.y - i * (cageHeight + cageDistance), startPoint.z - i * .01f);
                 GameObject cage = Instantiate(cagePrefab, pos, Quaternion.identity);
                 cage.transform.SetParent(transform, true);
                 cage.GetComponent<Cage>().SetCoordinates(h, i);

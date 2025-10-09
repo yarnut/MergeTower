@@ -2,19 +2,28 @@ using UnityEngine;
 using System.Collections.Generic;
 using Zenject;
 
-public class BuildingGenerator : MonoBehaviour
+public class BuildingGenerator : MonoBehaviour, IBuildingGenerator
 {
     [SerializeField] private List<Transform> spawns;
     [SerializeField] private List<GameObject> buildingPrefabs;
     [SerializeField] private List<GameObject> generatedBuildings;
     private DiContainer _container;
+    private IPlayerField _field;
 
     [Inject]
 
-    private void Construct(DiContainer diContainer)
+    private void Construct(DiContainer diContainer, IPlayerField field)
     {
         _container = diContainer;
+        _field = field;
     }
+
+    public void Start()
+    {
+        GenerateBuildings();
+    }
+
+    public List<Transform> GetSpawns() => spawns;
 
     public void GenerateBuildings()
     {
@@ -24,12 +33,18 @@ public class BuildingGenerator : MonoBehaviour
             int rand = UnityEngine.Random.Range(0, buildingPrefabs.Count);
             GameObject buildingPrefab = buildingPrefabs[rand];
             GameObject building = _container.InstantiatePrefab(buildingPrefab, Vector3.zero, Quaternion.identity, null);
-            building.transform.SetParent(spawn, true);
-            building.transform.localScale = building.transform.localScale * .8f;
-            building.GetComponent<BuildingCoordinator>().SetLocalPositionRelativeSprite(new Vector3(0, 0, -1f));
-            building.GetComponent<Building>().SetOnBase(true);
-            generatedBuildings.Add(building);
+            SetBuildingOnSpawn(building, spawn);
         }
+    }
+
+    public void SetBuildingOnSpawn(GameObject building, Transform spawn)
+    {
+        building.transform.SetParent(spawn, true);
+        building.transform.localScale = building.transform.localScale * .8f;
+        building.GetComponent<BuildingCoordinator>().SetLocalPositionRelativeSprite(new Vector3(0, 0, -1f));
+        building.GetComponent<Building>().SetOnBase(true, spawn);
+        spawn.GetComponent<Cage>().SetEmpty(false);
+        generatedBuildings.Add(building);
     }
 
     private void DestroyBuildings()

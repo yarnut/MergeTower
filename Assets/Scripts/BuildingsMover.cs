@@ -1,7 +1,6 @@
+using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 using Zenject;
 
 public class BuildingsMover : MonoBehaviour, IBuildingMover
@@ -13,12 +12,20 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
     private bool touched = false;
     private IPlayerField field;
     private List<Cage> placesForBuilding;
+    private IBuildingGenerator generator;
+    public event Action OnBuildingMerged;
 
     [Inject]
 
-    private void Construct(IPlayerField playerField)
+    private void Construct(IPlayerField playerField, IBuildingGenerator buildingGenerator)
     {
         field = playerField;
+        generator = buildingGenerator;
+    }
+
+    private void Awake()
+    {
+        Input.multiTouchEnabled = false;
     }
 
     public void AddBuildingToList(Building building)
@@ -60,8 +67,9 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
     {
         if(activeBuilding && (Input.touchCount > 0 || Input.GetMouseButton(0)))
         {
-            Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+            Ray mouseRay = Camera.main.ScreenPointToRay(Input.GetTouch(0).position);
             Vector2 mousePos = mouseRay.origin;
+//            activeBuilding.transform.position = new Vector3(mousePos.x, mousePos.y, activeBuilding.transform.position.z);
             activeBuilding.GetComponent<BuildingCoordinator>().SetPositionRelativeSprite(new Vector3(mousePos.x, mousePos.y, activeBuilding.transform.position.z));
             CheckCloseCage();
         }
@@ -144,6 +152,8 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         }
     }
 
+
+
     private void CheckDropPosition()
     {
         if (activeBuilding)
@@ -160,7 +170,43 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
                     break;
                 }
             }
-            if (droppedClose)
+            bool droppedForReplace = false;
+            Building buildingToReplace = new Building();
+            minDist = field.GetCages()[0].GetComponent<SpriteRenderer>().size.x * field.GetCages()[0].transform.lossyScale.x / 2f;
+            foreach (Building b in buildings)
+            {
+                if(b.GetType() == activeBuilding.GetType() && b.GetLevel() != activeBuilding.GetLevel())
+                {
+                    if (Vector2.Distance(b.GetComponent<BuildingCoordinator>().GetZeroCage().transform.position, activeBuilding.GetComponent<BuildingCoordinator>().GetZeroCage().transform.position) <= minDist)
+                    {
+                        droppedForReplace = true;
+                        buildingToReplace = b;
+                        break;
+                    }
+                }
+            }
+            bool droppedOnTable = false;
+            Transform closeSpawn =  activeBuilding.transform;
+            minDist = field.GetCages()[0].GetComponent<SpriteRenderer>().size.x * field.GetCages()[0].transform.lossyScale.x;
+            foreach (Transform t in generator.GetSpawns())
+            {
+                if (Vector2.Distance(t.transform.position, activeBuilding.GetComponent<BuildingCoordinator>().GetSprite().transform.position) <= minDist && t.GetComponent<Cage>().IsEmpty())
+                {
+                    droppedOnTable = true;
+                    closeSpawn = t;
+                    break;
+                }
+            }
+            if (droppedForReplace)
+            {
+                print("on base active = " + activeBuilding.GetOnBase() + " buildingToReplace " + buildingToReplace.GetOnBase());
+            }
+            if (droppedForReplace && !(activeBuilding.GetOnBase() && buildingToReplace.GetOnBase()))
+            {
+                print("replace");
+                ReplaceBuilding(activeBuilding, buildingToReplace);
+            }
+            else if (droppedClose && !buildingToMerge.GetOnBase())
             {
                 MergeBuildings(activeBuilding, buildingToMerge);
             }
@@ -176,12 +222,44 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
                     holdingPlaces.Add(place);
                 }
                 activeBuilding.GetComponent<BuildingCoordinator>().SetHoldingPlaces(holdingPlaces);
+                activeBuilding.SetOnBase(false, null);
+            }
+            else if (droppedOnTable)
+            {
+                activeBuilding.SetOnBase(false, null);
+                generator.SetBuildingOnSpawn(activeBuilding.gameObject, closeSpawn);
+                activeBuilding.SetOnBase(true, closeSpawn);
             }
             else
             {
                 MoveToStartPoint();
             }
             DeactivateBuilding();
+        }
+    }
+
+    private void ReplaceBuilding(Building aBuilding, Building bBuilding)
+    {
+        Vector3 posB = bBuilding.transform.position;
+        Transform parentA = aBuilding.transform.parent;
+        aBuilding.transform.position = posB;
+        aBuilding.transform.parent = bBuilding.transform.parent;
+        bBuilding.transform.position = activeBuildingStartPos;
+        bBuilding.transform.parent = parentA;
+        CheckSpawnSettings(aBuilding, bBuilding);
+    }
+
+    private void CheckSpawnSettings(Building aBuilding, Building bBuilding)
+    {
+        if (aBuilding.GetOnBase())
+        {
+            bBuilding.SetOnBase(true, aBuilding.GetSpawn());
+            aBuilding.SetOnBase(false, null);
+        }
+        else if (bBuilding.GetOnBase())
+        {
+            aBuilding.SetOnBase(true, bBuilding.GetSpawn());
+            bBuilding.SetOnBase(false, null);
         }
     }
 
@@ -193,18 +271,20 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         }
         RemoveBuildingFromList(aBuilding);
         bBuilding.LevelUp();
+        aBuilding.SetOnBase(false, null);
         Destroy(aBuilding.gameObject);
         DeactivateBuilding();
+        OnBuildingMerged.Invoke();
     }
 
     private void Update()
     {
-        if(Input.touchCount > 0)
+        if (Input.touchCount > 0)
         {
             touched = true;
         }
         MoveBuilding();
-        if(Input.GetMouseButtonUp(0) || (Input.touchCount == 0 && touched))
+        if (Input.GetMouseButtonUp(0) || (Input.touchCount == 0 && touched))
         {
             touched = false;
             CheckDropPosition();

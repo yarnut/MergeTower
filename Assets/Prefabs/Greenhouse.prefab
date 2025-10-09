@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 226270578590530805}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.262, y: 0, z: -0.1}
+  m_LocalPosition: {x: 0.262, y: 0.07, z: -0.1}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -493,6 +493,7 @@ MonoBehaviour:
   isEmpty: 1
   xCoord: 1
   yCoord: 0
+  cageRenderer: {fileID: 0}
 --- !u!1 &4726993450335383521
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,6 +597,7 @@ MonoBehaviour:
   isEmpty: 1
   xCoord: 0
   yCoord: 0
+  cageRenderer: {fileID: 0}
 --- !u!1 &9011818608150918238
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@ public class Cage : MonoBehaviour
     [SerializeField] private bool isEmpty = true;
     [SerializeField] private int xCoord;
     [SerializeField] private int yCoord;
+    [SerializeField] private SpriteRenderer cageRenderer;
 
     public int GetXCoord() => xCoord;
 
@@ -27,11 +28,11 @@ public class Cage : MonoBehaviour
     {
         if (shining)
         {
-            GetComponent<SpriteRenderer>().color = Color.green;
+            cageRenderer.color = Color.green;
         }
         else
         {
-            GetComponent<SpriteRenderer>().color = Color.gray;
+            cageRenderer.color = Color.white;
         }
     }
 }

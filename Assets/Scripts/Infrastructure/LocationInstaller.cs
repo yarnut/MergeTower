@@ -9,9 +9,9 @@ public class LocationInstaller : MonoInstaller
     [SerializeField] private PlayerFieldGenerator playerFieldGenerator;
     [SerializeField] private PlayerField playerField;
     [SerializeField] private BuildingsMover buildingMover;
-    [SerializeField] private RandomGenerator generator;
+    [SerializeField] private BuildingGenerator generator;
+    [SerializeField] private BattleScreenUI battleScreenUI;
 
- 
 
     public override void InstallBindings()
     {
@@ -20,8 +20,11 @@ public class LocationInstaller : MonoInstaller
         Container.Bind<IPlayerField>().FromInstance(playerField).AsSingle();
         Container.Bind<PlayerFieldMediator>().AsCached().NonLazy();
         Container.Bind<IBuildingMover>().FromInstance(buildingMover).AsCached().NonLazy();
-        Container.Bind<IRandomGenerator>().FromInstance(generator).AsSingle();
+        Container.Bind<IBuildingGenerator>().FromInstance(generator).AsSingle();
+        Container.Bind<IBattleScreenUI>().FromInstance(battleScreenUI).AsSingle();
+        Container.Bind<XPMediator>().AsCached().NonLazy();
+        Container.Bind<BattleScreenUIMediator>().AsCached().NonLazy();
     }
 
-   
+
 }

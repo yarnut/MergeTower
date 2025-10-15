@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public interface IBuildingMover
@@ -8,4 +9,6 @@ public interface IBuildingMover
     public void RemoveBuildingFromList(Building building);
 
     public event Action OnBuildingMerged;
+
+    public List<Building> GetBuildings();
 }

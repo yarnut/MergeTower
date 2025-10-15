@@ -10,6 +10,8 @@ public class PlayerField : MonoBehaviour, IPlayerField
 
     public int GetHeight() => height;
 
+    public Transform GetTransform() => transform;
+
     public List<Cage> GetCages() => Cages;
 
     public void OnCagesCreated()

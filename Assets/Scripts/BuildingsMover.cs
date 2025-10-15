@@ -23,6 +23,8 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         generator = buildingGenerator;
     }
 
+    public List<Building> GetBuildings() => buildings;
+
     private void Awake()
     {
         Input.multiTouchEnabled = false;
@@ -85,7 +87,7 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         bool cageFound = false;
         foreach (Cage cage in field.GetCages())
         {
-            if(Vector2.Distance(zeroCage.position, cage.transform.position) < minDist && cage.IsEmpty())
+            if(Vector2.Distance(zeroCage.position, cage.transform.position) < minDist)
             {
                 minDist = Vector2.Distance(zeroCage.position, cage.transform.position);
                 cageToCheck = cage;
@@ -113,7 +115,7 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
                 }
             }
         }
-        if (places.Count == activeBuilding.GetComponent<BuildingCoordinator>().GetAdditionalCages().Count)
+        if (places.Count == activeBuilding.GetComponent<BuildingCoordinator>().GetAdditionalCages().Count && closeCage.IsEmpty())
         {
             placesForBuilding.Add(closeCage);
             foreach (Cage place in places)
@@ -122,6 +124,17 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
                 place.SetShine(true);
             }
             closeCage.SetShine(true);
+        }
+        else if((places.Count > 0 && places.Count < activeBuilding.GetComponent<BuildingCoordinator>().GetAdditionalCages().Count) || (places.Count > 0 && places.Count == activeBuilding.GetComponent<BuildingCoordinator>().GetAdditionalCages().Count && !closeCage.IsEmpty()) || (places.Count == 0 && closeCage.IsEmpty()))
+        {
+            foreach (Cage place in places)
+            {
+                place.SetBlockShine(true);
+            }
+            if (closeCage.IsEmpty())
+            {
+                closeCage.SetBlockShine(true);
+            }
         }
     }
 

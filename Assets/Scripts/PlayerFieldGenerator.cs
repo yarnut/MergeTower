@@ -39,6 +39,7 @@ public class PlayerFieldGenerator : MonoBehaviour, IPlayerFieldGenerator
                 GameObject cage = Instantiate(cagePrefab, pos, Quaternion.identity);
                 cage.transform.SetParent(transform, true);
                 cage.GetComponent<Cage>().SetCoordinates(h, i);
+                cage.GetComponent<Cage>().SetShine(false);
             }
         }
         OnCagesGenerated.Invoke();

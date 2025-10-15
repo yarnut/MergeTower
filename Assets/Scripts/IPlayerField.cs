@@ -15,4 +15,6 @@ public interface IPlayerField
     public Cage GetCageByCoords(int x, int y);
 
     public void UnShineAllCages();
+
+    public Transform GetTransform();
 }

@@ -105,6 +105,9 @@ MonoBehaviour:
   xCoord: 0
   yCoord: 0
   cageRenderer: {fileID: 1030670298990550698}
+  blueColor: {r: 0.7921569, g: 0.90588236, b: 0.96862745, a: 1}
+  greenColor: {r: 0.5058824, g: 0.8352941, b: 0.39607844, a: 1}
+  redColor: {r: 0.92156863, g: 0.4392157, b: 0.5372549, a: 1}
 --- !u!1 &4714807235642829508
 GameObject:
   m_ObjectHideFlags: 0
@@ -181,7 +184,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 959321618950413916, guid: ae6201a90209f6f4ea5f38ca35b700be, type: 3}
+  m_Sprite: {fileID: 1888018590468859057, guid: 38c503425581c7d47b3437c295d8600b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

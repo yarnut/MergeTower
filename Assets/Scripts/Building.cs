@@ -103,7 +103,7 @@ public class Building : MonoBehaviour
     public void SetMovable(bool movable)
     {
         isMovable = movable;
-        SetShine();
+       // SetShine();
         if (movable)
         {
             SetHighScale(true);
@@ -119,18 +119,22 @@ public class Building : MonoBehaviour
     public void SetMergable(bool mergable)
     {
         isMergable = mergable;
-        SetShine();
+      //  SetShine();
     }
 
     public void SetShine()
     {
         if(isMovable || isMergable)
         {
-            shine.SetActive(true);
+            Color newCol;
+            if (ColorUtility.TryParseHtmlString("#81D565", out newCol))
+            {
+                shine.GetComponent<SpriteRenderer>().color = newCol;
+            }
         }
         else
         {
-            shine.SetActive(false);
+            shine.GetComponent<SpriteRenderer>().color = Color.white;
         }
     }
 

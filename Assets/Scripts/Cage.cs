@@ -6,6 +6,9 @@ public class Cage : MonoBehaviour
     [SerializeField] private int xCoord;
     [SerializeField] private int yCoord;
     [SerializeField] private SpriteRenderer cageRenderer;
+    [SerializeField] private Color blueColor;
+    [SerializeField] private Color greenColor;
+    [SerializeField] private Color redColor;
 
     public int GetXCoord() => xCoord;
 
@@ -28,11 +31,23 @@ public class Cage : MonoBehaviour
     {
         if (shining)
         {
-            cageRenderer.color = Color.green;
+            cageRenderer.color = greenColor;
         }
         else
         {
-            cageRenderer.color = Color.white;
+            cageRenderer.color = blueColor;
+        }
+    }
+
+    public void SetBlockShine(bool shining)
+    {
+        if (shining)
+        {
+            cageRenderer.color = redColor;
+        }
+        else
+        {
+            cageRenderer.color = blueColor;
         }
     }
 }

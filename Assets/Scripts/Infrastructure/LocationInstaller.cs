@@ -11,7 +11,7 @@ public class LocationInstaller : MonoInstaller
     [SerializeField] private BuildingsMover buildingMover;
     [SerializeField] private BuildingGenerator generator;
     [SerializeField] private BattleScreenUI battleScreenUI;
-
+    [SerializeField] private BattleController battleController;
 
     public override void InstallBindings()
     {
@@ -24,6 +24,7 @@ public class LocationInstaller : MonoInstaller
         Container.Bind<IBattleScreenUI>().FromInstance(battleScreenUI).AsSingle();
         Container.Bind<XPMediator>().AsCached().NonLazy();
         Container.Bind<BattleScreenUIMediator>().AsCached().NonLazy();
+        Container.Bind<IBattleController>().FromInstance(battleController).AsSingle();
     }
 
 

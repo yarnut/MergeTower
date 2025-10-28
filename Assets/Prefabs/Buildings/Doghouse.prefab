@@ -248,7 +248,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: Doghouse
+  id: 2
   level: 1
   power: 0
   levelText: {fileID: 0}
@@ -265,6 +265,8 @@ MonoBehaviour:
   - {fileID: -169214078032786673, guid: 182e2b59821092641b2e54b62bcc0d41, type: 3}
   - {fileID: -8784599563592419126, guid: 30495fa2889770f4bb6825a7d76732a4, type: 3}
   buildingSprite: {fileID: 3681295087093017373}
+  isSpawn: 0
+  scriptableObject: {fileID: 0}
 --- !u!114 &3446783463803439901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,6 +357,7 @@ MonoBehaviour:
   health: 50
   HP: 0
   isEnemy: 0
+  isWalking: 0
 --- !u!1 &2473757340785655765
 GameObject:
   m_ObjectHideFlags: 0

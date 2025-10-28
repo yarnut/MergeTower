@@ -331,7 +331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: Fence1
+  id: 5
   level: 1
   power: 0
   levelText: {fileID: 0}
@@ -348,6 +348,8 @@ MonoBehaviour:
   - {fileID: 7218371112633177350, guid: c2be55c89f02ec245a074d98572791a3, type: 3}
   - {fileID: -4990423852620571378, guid: 5f028cf8d929990428aedf5ae8967cbb, type: 3}
   buildingSprite: {fileID: 2204422049321925265}
+  isSpawn: 0
+  scriptableObject: {fileID: 0}
 --- !u!114 &6677730674762063786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,3 +427,4 @@ MonoBehaviour:
   health: 10
   HP: 0
   isEnemy: 0
+  isWalking: 0

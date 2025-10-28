@@ -16,6 +16,6 @@ public class LoadingController : MonoBehaviour
 
     private void ShowMainScene()
     {
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("MainMenuScene");
     }
 }

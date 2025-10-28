@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89812a31efdd9ab458a8b293281fa3ec, type: 3}
+  m_Name: 3
+  m_EditorClassIdentifier: 
+  id: 3
+  Technical_name: shooting range
+  Game_name: Shooting range
+  type:
+  - army
+  - army
+  - army
+  - army
+  - army
+  - 7
+  level: 010000000200000003000000040000000500000001000000
+  power:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  shape: 030000000300000003000000030000000300000003000000
+  HP:
+  - 463
+  - 510
+  - 0
+  - 0
+  - 0
+  - 0
+  cooldown:
+  - 13
+  - 104
+  - 0
+  - 0
+  - 0
+  - 0
+  limit: 020000000400000000000000000000000000000000000000
+  income:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0

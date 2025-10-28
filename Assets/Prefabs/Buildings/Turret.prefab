@@ -224,7 +224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: Turret
+  id: 4
   level: 1
   power: 0
   levelText: {fileID: 0}
@@ -241,6 +241,8 @@ MonoBehaviour:
   - {fileID: 8320871792915837707, guid: 7ba3715327c0c4541baacb373dfaef66, type: 3}
   - {fileID: 3185833210202649560, guid: e3ff914633e8f0d4bb280b3de0e8a3ff, type: 3}
   buildingSprite: {fileID: 1637733414938150726}
+  isSpawn: 0
+  scriptableObject: {fileID: 0}
 --- !u!114 &8422595003421319760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,12 +320,14 @@ MonoBehaviour:
   health: 10
   HP: 0
   isEnemy: 0
+  isWalking: 0
   damage: 0.4
   range: 2
   attackSpeed: 0.3
   target: {fileID: 0}
   hasTarget: 0
   bulletPrefab: {fileID: 307826909317863340, guid: 3c50414dea9295b41b103d80c30b5958, type: 3}
+  isMelee: 0
 --- !u!1 &8610862087628419757
 GameObject:
   m_ObjectHideFlags: 0

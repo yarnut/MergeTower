@@ -331,7 +331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: Tower
+  id: 0
   level: 1
   power: 0
   levelText: {fileID: 0}
@@ -348,6 +348,8 @@ MonoBehaviour:
   - {fileID: 7926730216268555200, guid: 1a5f933b959fdc84b83e867bc6ef7a4f, type: 3}
   - {fileID: -7805536354750191049, guid: df3212db8140cf0448dbc990d9a4cfb1, type: 3}
   buildingSprite: {fileID: 5015122175205348538}
+  isSpawn: 0
+  scriptableObject: {fileID: 0}
 --- !u!114 &1991943492460320948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,3 +427,4 @@ MonoBehaviour:
   health: 10
   HP: 0
   isEnemy: 0
+  isWalking: 0

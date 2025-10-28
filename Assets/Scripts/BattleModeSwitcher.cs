@@ -1,12 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
 public class BattleModeSwitcher : MonoBehaviour
 {
+    
     [SerializeField] private Transform _map;
     [SerializeField] private Text timerText;
     private int seconds = 0;
@@ -14,24 +14,35 @@ public class BattleModeSwitcher : MonoBehaviour
     private List<GameObject> duplicatedBuildings;
     private DiContainer _container;
     private IBattleController _battleController;
+    private IObstaclesController _obstaclesController;
+    private IPlayer _player;
+    [SerializeField] private EndBattleScreen _endBattleScreen;
+    private bool _defeated;
+    [SerializeField] private int battleCounter = 2;
+    private bool battleFinished = false;
 
     [Inject]
 
-    private void Construct(DiContainer diContainer, IBuildingMover mover, IBattleController battleController)
+    private void Construct(DiContainer diContainer, IBuildingMover mover, IBattleController battleController, IObstaclesController obstacleController, IPlayer player)
     {
         _buildingMover = mover;
         _container = diContainer;
         _battleController = battleController;
+        _obstaclesController = obstacleController;
+        _player = player;
     }
 
     public void SwitchToBattleMode()
     {
+        battleFinished = false;
+        _battleController.ResetController();
         StartCoroutine(MoveMap(true));
         seconds = 180;
         timerText.text = seconds.ToString();
         DuplicateBuildings();
-     //   StartCoroutine(Delay());
-        _battleController.onBattleEnd += SwitchToConstruct; 
+        _obstaclesController.SwitchToBattle();
+        _battleController.onBattleEnd += EndBattle;
+        battleCounter--;
     }
 
     private void DuplicateBuildings()
@@ -45,6 +56,10 @@ public class BattleModeSwitcher : MonoBehaviour
                 duplicatedBuilding.transform.SetParent(b.transform.parent, true);
                 duplicatedBuilding.transform.localPosition = b.transform.localPosition;
                 duplicatedBuilding.transform.localScale = b.transform.localScale;
+                if (duplicatedBuilding.GetComponent<Building>().GetIsSpawn())
+                {
+                    _battleController.GetSpawns().Add(duplicatedBuilding.GetComponent<Spawn>());
+                }
                 Destroy(duplicatedBuilding.GetComponent<Building>());
                 try
                 {
@@ -116,5 +131,34 @@ public class BattleModeSwitcher : MonoBehaviour
     {
         ReleaseDuplicatedBuildings();
         StartCoroutine(MoveMap(false));
+        _obstaclesController.SwitchToConstruct();
+    }
+
+    public void ShowEndBattleScreen()
+    {
+        _endBattleScreen.gameObject.SetActive(true);
+        _endBattleScreen.SetUpWindow(_defeated, 30f, 5f);
+    }
+
+    private void EndBattle(bool defeated)
+    {
+        if (!battleFinished)
+        {
+            battleFinished = true;
+            _defeated = defeated;
+            if (!_defeated)
+            {
+                print("increase player level");
+                _player.increaseLevel();
+            }
+            if (defeated || (!defeated && battleCounter == 0))
+            {
+                ShowEndBattleScreen();
+            }
+            else
+            {
+                SwitchToConstruct();
+            }
+        }
     }
 }

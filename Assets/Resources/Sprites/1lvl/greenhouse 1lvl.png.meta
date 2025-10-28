@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      greenhouse 1lvl_0: 5622762741348883324
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

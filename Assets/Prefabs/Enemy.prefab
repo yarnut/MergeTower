@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 3630903981109171295}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.542, y: 0, z: 0.1}
+  m_LocalPosition: {x: 0.542, y: 0, z: 0.001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 6424397185863140988}
   - component: {fileID: 1098780066315177041}
   - component: {fileID: 6002746388451771706}
+  - component: {fileID: 1225216994551085775}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -114,7 +115,7 @@ Transform:
   m_GameObject: {fileID: 4471441965173069558}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -192,14 +193,30 @@ MonoBehaviour:
   health: 5
   HP: 0
   isEnemy: 1
+  isWalking: 1
   damage: 0.6
   range: 1
   attackSpeed: 1
   target: {fileID: 0}
   hasTarget: 0
   bulletPrefab: {fileID: 307826909317863340, guid: 3c50414dea9295b41b103d80c30b5958, type: 3}
+  isMelee: 0
   speed: 0.5
   destination: {fileID: 0}
+  horisontalMovementCorrection: 0
+  verticalMovementCorrection: 0
+--- !u!114 &1225216994551085775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4471441965173069558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b8e0b74bb13dcb40aa2d2bb2c7ed9ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7163398148179172722
 GameObject:
   m_ObjectHideFlags: 0
@@ -226,7 +243,7 @@ Transform:
   m_GameObject: {fileID: 7163398148179172722}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.577, y: 0, z: 0.21}
+  m_LocalPosition: {x: -0.577, y: 0, z: 0.0021}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

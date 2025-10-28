@@ -333,7 +333,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: ShootingRange
+  id: 3
   level: 1
   power: 0
   levelText: {fileID: 0}
@@ -350,6 +350,8 @@ MonoBehaviour:
   - {fileID: -7003410654185609683, guid: 98965c5878abc704dadea4c74829de74, type: 3}
   - {fileID: -5381764564299526090, guid: 05fd04bcdb033f14e9fa6b61c30a85a7, type: 3}
   buildingSprite: {fileID: 3464659981302739253}
+  isSpawn: 0
+  scriptableObject: {fileID: 0}
 --- !u!114 &7884808493700946852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,6 +431,7 @@ MonoBehaviour:
   health: 30
   HP: 0
   isEnemy: 0
+  isWalking: 0
 --- !u!1 &6532117442658472095
 GameObject:
   m_ObjectHideFlags: 0

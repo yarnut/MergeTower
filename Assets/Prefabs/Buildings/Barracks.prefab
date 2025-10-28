@@ -405,6 +405,7 @@ GameObject:
   - component: {fileID: 7465780726846620690}
   - component: {fileID: 8282285281962740003}
   - component: {fileID: 6221914978508153222}
+  - component: {fileID: 1734264926483173437}
   m_Layer: 0
   m_Name: Barracks
   m_TagString: Untagged
@@ -445,7 +446,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: Barracks
+  id: 1
   level: 1
   power: 0
   levelText: {fileID: 0}
@@ -462,6 +463,8 @@ MonoBehaviour:
   - {fileID: 2915276643247600307, guid: 6ebf94f6e8b857646bf8b447f987a270, type: 3}
   - {fileID: -2859688462731776180, guid: a7081418abfaf8741b56b6c633176135, type: 3}
   buildingSprite: {fileID: 2152572700273845050}
+  isSpawn: 1
+  scriptableObject: {fileID: 0}
 --- !u!114 &7465780726846620690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -542,6 +545,21 @@ MonoBehaviour:
   health: 40
   HP: 0
   isEnemy: 0
+  isWalking: 0
+--- !u!114 &1734264926483173437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3903660760918139485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48840a890c4e6fd4c802e16aed2d54f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unitPrefabs:
+  - {fileID: 5419922721876694525, guid: 4d64c4a407c0e734198ddb797af9b08a, type: 3}
 --- !u!1 &5156257904641219770
 GameObject:
   m_ObjectHideFlags: 0

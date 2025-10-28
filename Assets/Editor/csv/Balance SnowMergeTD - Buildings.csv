@@ -1,0 +1,11 @@
+0;0;0;Level 1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;Level 3;0;0;0;0;0;0;0;Level 4;0;0;0;0;0;0;0;Level 5;0;0;0;0;0;0;0;Level 6;0;0;0;0;0;0;0;
+id;Technical_name;Game_name;type;level;power;shape;HP;cooldown;limit;income;type;level;power;shape;HP;cooldown;limit;income;type;level;power;shape;HP;cooldown;limit;income;id;level;power;shape;HP;cooldown;limit;income;id;level;power;shape;HP;cooldown;limit;income;id;level;power;shape;HP;cooldown;limit;income
+0;headquarters;Headquarters;main;1;0;4;805;0;0;0;main;2;0;4;0;0;0;0;main;3;0;4;0;0;0;0;main;4;0;4;0;0;0;0;main;5;0;4;0;0;0;0;1;1;0;4;0;0;0;0;
+1;barracks;Barracks;army;1;0;4;484;9;2;0;army;2;0;4;655;7,2;4;0;army;3;0;4;0;0;0;0;army;4;0;4;0;0;0;0;army;5;0;4;0;0;0;0;2;1;0;4;0;0;0;1;
+2;kennel;Kennel;army;1;0;5;0;0;0;0;army;2;0;5;0;0;0;0;army;3;0;5;0;0;0;0;army;4;0;5;0;0;0;0;army;5;0;5;0;0;0;0;9;1;0;5;0;0;0;0;
+3;shooting range;Shooting range;army;1;0;3;463;13;2;0;army;2;0;3;510;10,4;4;0;army;3;0;3;0;0;0;0;army;4;0;3;0;0;0;0;army;5;0;3;0;0;0;0;7;1;0;3;0;0;0;0;
+4;turret;Turret;defence;1;22;1;133;0;0;0;defence;2;0;1;147;0;0;0;defence;3;0;1;0;0;0;0;defence;4;0;1;0;0;0;0;defence;5;0;1;0;0;0;0;4;1;0;1;0;0;0;0;
+5;small fence;Small fence;defence;1;0;1;0;0;0;0;defence;2;0;1;0;0;0;0;defence;3;0;1;0;0;0;0;defence;4;0;1;0;0;0;0;defence;5;0;1;0;0;0;0;5;1;0;1;0;0;0;0;
+6;fence;Fence;defence;1;0;3;323;0;0;0;defence;2;0;3;0;0;0;0;defence;3;0;3;0;0;0;0;defence;4;0;3;0;0;0;0;defence;5;0;3;0;0;0;0;6;1;0;3;0;0;0;0;
+7;antenna;Antenna;production;1;0;3;331;0;0;2;production;2;0;3;364;0;0;4;production;3;0;3;0;0;0;0;production;4;0;3;0;0;0;0;production;5;0;3;0;0;0;0;8;1;0;3;0;0;0;0;
+8;radar;Radar;production;1;0;1;133;0;0;1;production;2;0;1;147;0;0;2;production;3;0;1;0;0;0;0;production;4;0;1;177;0;0;8;production;5;0;1;0;0;0;0;3;1;0;1;0;0;0;0;

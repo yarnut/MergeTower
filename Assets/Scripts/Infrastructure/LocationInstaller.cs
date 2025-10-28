@@ -12,7 +12,9 @@ public class LocationInstaller : MonoInstaller
     [SerializeField] private BuildingGenerator generator;
     [SerializeField] private BattleScreenUI battleScreenUI;
     [SerializeField] private BattleController battleController;
-
+    [SerializeField] private ObstaclesController obstacleController;
+    [SerializeField] private SpawnController spawnController;
+    
     public override void InstallBindings()
     {
         Container.BindInterfacesTo<LocationInstaller>().FromInstance(this).AsSingle();
@@ -22,9 +24,12 @@ public class LocationInstaller : MonoInstaller
         Container.Bind<IBuildingMover>().FromInstance(buildingMover).AsCached().NonLazy();
         Container.Bind<IBuildingGenerator>().FromInstance(generator).AsSingle();
         Container.Bind<IBattleScreenUI>().FromInstance(battleScreenUI).AsSingle();
+        Container.Bind<IObstaclesController>().FromInstance(obstacleController).AsSingle();
         Container.Bind<XPMediator>().AsCached().NonLazy();
         Container.Bind<BattleScreenUIMediator>().AsCached().NonLazy();
         Container.Bind<IBattleController>().FromInstance(battleController).AsSingle();
+        Container.Bind<ISpawnController>().FromInstance(spawnController).AsSingle();
+        Container.Bind<SpawnDataMediator>().AsCached().NonLazy();
     }
 
 

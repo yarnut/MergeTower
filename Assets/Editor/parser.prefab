@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8230552855495461637
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8045059722637069868}
+  - component: {fileID: 4645715852474721437}
+  m_Layer: 0
+  m_Name: parser
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8045059722637069868
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8230552855495461637}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.1983594, y: 7.056488, z: 4457.904}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4645715852474721437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8230552855495461637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd246391066ddfa45b3d09513ec54cda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buildingsFile: {fileID: 4900000, guid: dab0f12c60c532148b142492f0b68e40, type: 3}
+  buildingsSO:
+  - {fileID: 11400000, guid: c4dd30e167b5b14448f7781ba68f2697, type: 2}
+  - {fileID: 11400000, guid: 70d342e77f78c594386cd74db82cc418, type: 2}
+  - {fileID: 11400000, guid: f98dc85e5e84a6b419d5aac35236c36c, type: 2}
+  - {fileID: 11400000, guid: a2a8bc6c771d03548a770602812d2de9, type: 2}
+  - {fileID: 11400000, guid: 4a16539877fbafb439b5b7aed3603bec, type: 2}
+  - {fileID: 11400000, guid: 8e14b9488cb2e9f40b2d994344fc988b, type: 2}
+  - {fileID: 11400000, guid: 5501e5a909df8f344a9b36e1b19c4af5, type: 2}
+  - {fileID: 11400000, guid: 67dbf1abbbb147441bd253b644057239, type: 2}
+  - {fileID: 11400000, guid: 7865824fc946de94190171adf32ede0c, type: 2}

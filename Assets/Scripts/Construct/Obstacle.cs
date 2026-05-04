@@ -23,11 +23,7 @@ public class Obstacle : MonoBehaviour
     public void SetType(string obstacleType)
     {
         type = obstacleType;
-        int rand = UnityEngine.Random.Range(0, 2);
-        if(rand == 1)
-        {
-            type = "stone";
-        }
+        
         if(type == "tree")
         {
             GetComponent<SpriteRenderer>().sprite = treeSprite;

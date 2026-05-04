@@ -8,6 +8,7 @@ public class Player : MonoBehaviour, IPlayer
     [SerializeField] private float gold = 10;
     [SerializeField] private float gems = 10;
     [SerializeField] private int level = 1;
+    [SerializeField] private int choosedLevel;
     public event Action<float, float> OnXPChanged;
 
     public int GetLevel() => level;
@@ -55,4 +56,13 @@ public class Player : MonoBehaviour, IPlayer
         XP = 0;
     }
 
+    public void SetChoosedLevel(int levNum)
+    {
+        choosedLevel = levNum;
+    }
+
+    public int GetChoosedLevel()
+    {
+        return choosedLevel;
+    }
 }

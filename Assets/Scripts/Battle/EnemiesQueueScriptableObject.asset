@@ -1,0 +1,269 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03bc3ae883888f4a86e1780b2eee88f, type: 3}
+  m_Name: EnemiesQueueScriptableObject
+  m_EditorClassIdentifier: 
+  levelsEQ:
+    Levels:
+    - Waves:
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 0
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 1
+          - name: Yeti Dog
+            value: 0
+    - Waves:
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 0
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 3
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 3
+          - name: Yeti Archer
+            value: 3
+          - name: Yeti Dog
+            value: 2
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 3
+          - name: Yeti Dog
+            value: 3
+    - Waves:
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 1
+          - name: Yeti Archer
+            value: 1
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 2
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 2
+          - name: Yeti Dog
+            value: 1
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 3
+          - name: Yeti Archer
+            value: 3
+          - name: Yeti Dog
+            value: 2
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 3
+          - name: Yeti Archer
+            value: 4
+          - name: Yeti Dog
+            value: 3
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 5
+          - name: Yeti Archer
+            value: 5
+          - name: Yeti Dog
+            value: 4
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 5
+          - name: Yeti Archer
+            value: 5
+          - name: Yeti Dog
+            value: 5
+    - Waves:
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 0
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 3
+          - name: Yeti Archer
+            value: 2
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 3
+          - name: Yeti Archer
+            value: 2
+          - name: Yeti Dog
+            value: 1
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 3
+          - name: Yeti Archer
+            value: 2
+          - name: Yeti Dog
+            value: 2
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 4
+          - name: Yeti Archer
+            value: 4
+          - name: Yeti Dog
+            value: 3
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 4
+          - name: Yeti Archer
+            value: 4
+          - name: Yeti Dog
+            value: 4
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 7
+          - name: Yeti Archer
+            value: 6
+          - name: Yeti Dog
+            value: 5
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 6
+          - name: Yeti Archer
+            value: 6
+          - name: Yeti Dog
+            value: 5
+    - Waves:
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 0
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 2
+          - name: Yeti Archer
+            value: 2
+          - name: Yeti Dog
+            value: 0
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 3
+          - name: Yeti Archer
+            value: 3
+          - name: Yeti Dog
+            value: 2
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 4
+          - name: Yeti Archer
+            value: 4
+          - name: Yeti Dog
+            value: 4
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 4
+          - name: Yeti Archer
+            value: 6
+          - name: Yeti Dog
+            value: 5
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 7
+          - name: Yeti Archer
+            value: 8
+          - name: Yeti Dog
+            value: 6
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 7
+          - name: Yeti Archer
+            value: 12
+          - name: Yeti Dog
+            value: 9
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 8
+          - name: Yeti Archer
+            value: 9
+          - name: Yeti Dog
+            value: 7
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 7
+          - name: Yeti Archer
+            value: 10
+          - name: Yeti Dog
+            value: 9
+      - EnemiesQ:
+          SerDictItems:
+          - name: Yeti
+            value: 10
+          - name: Yeti Archer
+            value: 11
+          - name: Yeti Dog
+            value: 9

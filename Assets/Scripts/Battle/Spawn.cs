@@ -9,6 +9,11 @@ public class Spawn : MonoBehaviour
     private float delay = 5f;
     private IBattleController _battleController;
     private DiContainer _container;
+    private IEnumerator genCoroutine;
+    [SerializeField] private GameObject yetiPrefab;
+    [SerializeField] private GameObject yetiDogPrefab;
+    [SerializeField] private GameObject yetiArcherPrefab;
+    private GameObject currentPrefab;
 
     [Inject]
 
@@ -18,7 +23,10 @@ public class Spawn : MonoBehaviour
         _container = container;
     }
 
-
+    private void Awake()
+    {
+        genCoroutine = Generate();
+    }
 
     public void GenerateUnit()
     {
@@ -40,8 +48,51 @@ public class Spawn : MonoBehaviour
             {
                 _battleController.TotalEnemiesDecrease();
             }
-            StartCoroutine(Generate());
+            genCoroutine = Generate();
+            StartCoroutine(genCoroutine);
         }
+    }
+
+    public void GenerateUnitFromQueue(string name)
+    {
+        switch (name)
+        {
+            case "Yeti": currentPrefab = yetiPrefab; break;
+            case "Yeti Archer": currentPrefab = yetiArcherPrefab; break;
+            case "Yeti Dog": currentPrefab = yetiDogPrefab; break;
+            default: currentPrefab = yetiPrefab; break;
+        }
+        GameObject unit = _container.InstantiatePrefab(currentPrefab, Vector3.zero, Quaternion.identity, transform.parent);
+        unit.transform.position = transform.position;
+        unit.transform.SetParent(_battleController.GetFieldTransform(), true);
+        unit.transform.localPosition = unit.transform.localPosition - new Vector3(0, 0, .5f);
+        if (!unit.GetComponent<Unit>().IsEnemy())
+        {
+            unit.transform.localPosition = unit.transform.localPosition - new Vector3(0, 0, .5f);
+        }
+        unit.transform.localScale = currentPrefab.transform.localScale;
+        _battleController.GetUnits().Add(unit.GetComponent<Unit>());
+        unit.GetComponent<Unit>().onDestroyed += _battleController.CheckBattleEnd;
+        if (unit.GetComponent<Unit>().IsEnemy())
+        {
+            _battleController.TotalEnemiesDecrease();
+        }
+    }
+
+    public void DelayedUnitGenerate(string name)
+    {
+        StartCoroutine(DelayBeforGenerating(name));
+    }
+
+    IEnumerator DelayBeforGenerating(string name)
+    {
+        yield return new WaitForSeconds(.5f);
+        GenerateUnitFromQueue(name);
+    }
+
+    public void StopGenerating()
+    {
+        StopCoroutine(genCoroutine);
     }
 
     IEnumerator Generate()
@@ -49,4 +100,6 @@ public class Spawn : MonoBehaviour
         yield return new WaitForSeconds(delay);
         GenerateUnit();
     }
+
+
 }

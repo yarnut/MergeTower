@@ -20,6 +20,8 @@ public class BattleModeSwitcher : MonoBehaviour
     private bool _defeated;
     [SerializeField] private int battleCounter = 2;
     private bool battleFinished = false;
+    [SerializeField] EnemiesQueueSO enemieQSO;
+
 
     [Inject]
 
@@ -30,6 +32,13 @@ public class BattleModeSwitcher : MonoBehaviour
         _battleController = battleController;
         _obstaclesController = obstacleController;
         _player = player;
+    }
+
+    private void Start()
+    {
+        battleCounter = enemieQSO.GetWavesNumberForLevel(_player.GetChoosedLevel() - 1);
+        _buildingMover.OnBuildsOnFieldCountChanged += SetBattleButtonActive;
+        SetBattleButtonActive(_buildingMover.GetBuildsOnFieldCount());
     }
 
     public void SwitchToBattleMode()
@@ -140,6 +149,17 @@ public class BattleModeSwitcher : MonoBehaviour
         _endBattleScreen.SetUpWindow(_defeated, 30f, 5f);
     }
 
+    public void SetBattleButtonActive(int buildingsCount)
+    {
+        if(buildingsCount > 0)
+        {
+            gameObject.GetComponent<Button>().interactable = true;
+        }
+        else
+        {
+            gameObject.GetComponent<Button>().interactable = false;
+        }
+    }
     private void EndBattle(bool defeated)
     {
         if (!battleFinished)

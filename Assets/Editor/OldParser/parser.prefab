@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8045059722637069868}
-  - component: {fileID: 4645715852474721437}
+  - component: {fileID: -6300018600629325452}
   m_Layer: 0
   m_Name: parser
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4645715852474721437
+--- !u!114 &-6300018600629325452
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -45,6 +45,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingsFile: {fileID: 4900000, guid: dab0f12c60c532148b142492f0b68e40, type: 3}
+  levelsFile: {fileID: 4900000, guid: e57b247742559fe4298e82dda5dc5423, type: 3}
+  enemieQueueFile: {fileID: 4900000, guid: 7cbfe8d4eb3be1c40bd32e38b92fd30b, type: 3}
+  buildingsQueueFile: {fileID: 4900000, guid: 22bc8b0e1fcf6d7438c3aeabae72e5d1, type: 3}
   buildingsSO:
   - {fileID: 11400000, guid: c4dd30e167b5b14448f7781ba68f2697, type: 2}
   - {fileID: 11400000, guid: 70d342e77f78c594386cd74db82cc418, type: 2}
@@ -55,3 +58,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5501e5a909df8f344a9b36e1b19c4af5, type: 2}
   - {fileID: 11400000, guid: 67dbf1abbbb147441bd253b644057239, type: 2}
   - {fileID: 11400000, guid: 7865824fc946de94190171adf32ede0c, type: 2}
+  levelsSO: {fileID: 11400000, guid: e417c34d5aa4e1e458f5ca5e284a0716, type: 2}
+  enemiesQueueSO: {fileID: 11400000, guid: 10da11ef6680b38479a24725bc469bf2, type: 2}
+  buildingsQueueSO: {fileID: 11400000, guid: cfa77e05026f11e46a97cce08b07da86, type: 2}

@@ -11,6 +11,8 @@ public class BuildingGenerator : MonoBehaviour, IBuildingGenerator
     private List<Dictionary<string, object>> buildingsConfig;
     private DiContainer _container;
     private IPlayerField _field;
+    [SerializeField] private BuildingQueueSO buildingsQueueSO;
+    private Dictionary<string, int> buildingsQueue;
 
     [Inject]
 
@@ -22,6 +24,7 @@ public class BuildingGenerator : MonoBehaviour, IBuildingGenerator
 
     public void Start()
     {
+        buildingsQueue = buildingsQueueSO.GetParameters();
         GenerateBuildings();
     }
 
@@ -32,8 +35,20 @@ public class BuildingGenerator : MonoBehaviour, IBuildingGenerator
         DestroyBuildings();
         foreach (Transform spawn in spawns)
         {
-            int rand = UnityEngine.Random.Range(0, buildingPrefabs.Count);
-            GameObject buildingPrefab = buildingPrefabs[rand];
+            int randNum = UnityEngine.Random.Range(1, 101);
+            int topNum = 0;
+            int buildIndex = 0;
+            foreach(string key in buildingsQueue.Keys)
+            {
+                topNum += buildingsQueue[key];
+                if (randNum <= topNum)
+                {
+                    break;
+                }
+                buildIndex++;
+            }
+
+            GameObject buildingPrefab = buildingPrefabs[buildIndex];
             GameObject building = _container.InstantiatePrefab(buildingPrefab, Vector3.zero, Quaternion.identity, null);
           //  building.GetComponent<Building>().GetScriptableObject().SetParameters(buildingsConfig, building.GetComponent<Building>().GetID());
             SetBuildingOnSpawn(building, spawn);

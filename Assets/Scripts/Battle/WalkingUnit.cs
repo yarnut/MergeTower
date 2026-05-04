@@ -67,8 +67,13 @@ public class WalkingUnit : Attacker
 
     private void checkCorrection()
     {
-        float randX = UnityEngine.Random.Range(0, GetRange());
-        float randY = UnityEngine.Random.Range(0, GetRange());
+        float mult = 1;
+        if (!GetIsMelee())
+        {
+            mult = 10;
+        }
+        float randX = UnityEngine.Random.Range(0, GetRange()/mult);
+        float randY = UnityEngine.Random.Range(0, GetRange()/mult);
         if(destination.transform.position.x < transform.position.x)
         {
             horisontalMovementCorrection = randX;

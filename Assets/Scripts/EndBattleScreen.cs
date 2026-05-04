@@ -11,6 +11,7 @@ public class EndBattleScreen : MonoBehaviour
     [SerializeField] private Image banner;
     [SerializeField] private Sprite defeatSprite;
     [SerializeField] private Sprite winSprite;
+    [SerializeField] private RectTransform counters;
     private float softVal;
     private float hardVal;
     private IPlayer _player;
@@ -25,6 +26,7 @@ public class EndBattleScreen : MonoBehaviour
 
     public void SetUpWindow(bool defeated, float soft, float hard)
     {
+        counters.anchoredPosition = new Vector3(0, counters.anchoredPosition.y);
         if (defeated)
         {
             banner.sprite = defeatSprite;
@@ -35,6 +37,7 @@ public class EndBattleScreen : MonoBehaviour
             banner.sprite = winSprite;
             resultText.text = "VICTORY";
         }
+        banner.SetNativeSize();
         softRewardText.text = soft.ToString();
         hardRewardText.text = hard.ToString();
         softVal = soft;

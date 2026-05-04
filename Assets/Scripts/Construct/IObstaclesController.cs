@@ -18,4 +18,6 @@ public interface IObstaclesController
     public void SwitchToBattle();
 
     public void SwitchToConstruct();
+
+    public void GenerateObstacles();
 }

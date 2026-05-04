@@ -21,4 +21,8 @@ public interface IPlayer
     public int GetLevel();
 
     public void increaseLevel();
+
+    public void SetChoosedLevel(int levNum);
+
+    public int GetChoosedLevel();
 }

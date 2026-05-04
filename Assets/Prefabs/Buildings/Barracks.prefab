@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 189412889738913801}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.265, y: -0.265, z: 0}
+  m_LocalPosition: {x: 0.281, y: -0.281, z: 0}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -285,6 +285,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &1975723466422688323
 GameObject:
   m_ObjectHideFlags: 0
@@ -392,6 +393,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &3903660760918139485
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,9 +448,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: 1
-  level: 1
-  power: 0
   levelText: {fileID: 0}
   isMovable: 0
   isMergable: 0
@@ -464,7 +463,17 @@ MonoBehaviour:
   - {fileID: -2859688462731776180, guid: a7081418abfaf8741b56b6c633176135, type: 3}
   buildingSprite: {fileID: 2152572700273845050}
   isSpawn: 1
-  scriptableObject: {fileID: 0}
+  scriptableObject: {fileID: 11400000, guid: cae9e4ceed987e144973ebf7e5946137, type: 2}
+  id: 1
+  Technical_name: 
+  Game_name: 
+  type: 
+  level: 1
+  power: 0
+  HP: 0
+  cooldown: 0
+  limit: 0
+  income: 0
 --- !u!114 &7465780726846620690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -560,6 +569,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitPrefabs:
   - {fileID: 5419922721876694525, guid: 4d64c4a407c0e734198ddb797af9b08a, type: 3}
+  yetiPrefab: {fileID: 0}
+  yetiDogPrefab: {fileID: 0}
+  yetiArcherPrefab: {fileID: 0}
 --- !u!1 &5156257904641219770
 GameObject:
   m_ObjectHideFlags: 0
@@ -586,7 +598,7 @@ Transform:
   m_GameObject: {fileID: 5156257904641219770}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.261, y: -0.268, z: -0.1}
+  m_LocalPosition: {x: 0.281, y: -0.24, z: -0.1}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -841,6 +853,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &7072431202698477198
 GameObject:
   m_ObjectHideFlags: 0
@@ -1035,6 +1048,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &8979109769909850764
 GameObject:
   m_ObjectHideFlags: 0

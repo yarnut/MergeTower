@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Xml.Serialization;
 using UnityEngine;
@@ -13,6 +14,9 @@ public class BottomMenuController : MonoBehaviour
     [SerializeField] private List<BottomMenuButton> bottomButtons;
     [SerializeField] private GameObject battleMenuPanel;
     [SerializeField] private GameObject unitsPanel;
+    public event Action switchedToDark;
+    public event Action switchedToLight;
+
 
     private void Start()
     {
@@ -33,6 +37,7 @@ public class BottomMenuController : MonoBehaviour
         battleMenuButton.ChangeState(true);
         battleMenuPanel.SetActive(true);
         unitsPanel.SetActive(false);
+        switchedToLight.Invoke();
     }
 
     public void UnitsButtonClicked()
@@ -41,6 +46,7 @@ public class BottomMenuController : MonoBehaviour
         unitsButton.ChangeState(true);
         battleMenuPanel.SetActive(false);
         unitsPanel.SetActive(true);
+        switchedToDark.Invoke();
     }
 
 }

@@ -9,6 +9,14 @@ public class Cage : MonoBehaviour
     [SerializeField] private Color blueColor;
     [SerializeField] private Color greenColor;
     [SerializeField] private Color redColor;
+    [SerializeField] private int type;
+
+    public int GetType() => type;
+
+    public void SetType(int cageType)
+    {
+        type = cageType;
+    }
 
     public int GetXCoord() => xCoord;
 

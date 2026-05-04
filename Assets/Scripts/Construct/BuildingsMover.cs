@@ -14,6 +14,9 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
     private List<Cage> placesForBuilding;
     private IBuildingGenerator generator;
     public event Action OnBuildingMerged;
+    public event Action<int> OnBuildsOnFieldCountChanged;
+    [SerializeField] private int buildingsOnFieldCount = 0;
+
 
     [Inject]
 
@@ -22,6 +25,8 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
         field = playerField;
         generator = buildingGenerator;
     }
+
+    public int GetBuildsOnFieldCount() => buildingsOnFieldCount;
 
     public List<Building> GetBuildings() => buildings;
 
@@ -148,6 +153,15 @@ public class BuildingsMover : MonoBehaviour, IBuildingMover
             {
                 b.SetMergable(false);
             }
+            buildingsOnFieldCount = 0;
+            foreach (Building b in buildings)
+            {
+                if (!b.GetOnBase())
+                {
+                    buildingsOnFieldCount++;
+                }
+            }
+            OnBuildsOnFieldCountChanged.Invoke(buildingsOnFieldCount);
             buildingsToMerge = null;
             activeBuilding = null;
         }

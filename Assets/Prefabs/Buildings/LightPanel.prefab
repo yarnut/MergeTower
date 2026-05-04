@@ -50,9 +50,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: 0
-  level: 1
-  power: 0
   levelText: {fileID: 0}
   isMovable: 0
   isMergable: 0
@@ -68,7 +65,17 @@ MonoBehaviour:
   - {fileID: -5793767428354249012, guid: 1438474808649e044b4d65fe00f04282, type: 3}
   buildingSprite: {fileID: 8659237922249320716}
   isSpawn: 0
-  scriptableObject: {fileID: 0}
+  scriptableObject: {fileID: 11400000, guid: cae9e4ceed987e144973ebf7e5946137, type: 2}
+  id: 0
+  Technical_name: 
+  Game_name: 
+  type: 
+  level: 1
+  power: 0
+  HP: 0
+  cooldown: 0
+  limit: 0
+  income: 0
 --- !u!114 &5256965733783897118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254,6 +261,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &6121151335231286487
 GameObject:
   m_ObjectHideFlags: 0

@@ -16,6 +16,8 @@ public class Attacker : Unit
 
     public float GetRange() => range;
 
+    public bool GetIsMelee() => isMelee;
+
     private void Start()
     {
         StartCoroutine(AttackCoroutine());

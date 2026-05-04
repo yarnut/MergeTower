@@ -32,7 +32,7 @@ public class ObstaclesController : MonoBehaviour, IObstaclesController
     IEnumerator delay()
     {
         yield return new WaitForSeconds(.01f);
-        GenerateObstacles();
+     //   GenerateObstacles();
     }
 
     private List<int> generateRandomList()
@@ -63,22 +63,50 @@ public class ObstaclesController : MonoBehaviour, IObstaclesController
 
     public float GetHardAmount() => hardAmount;
 
-    private void GenerateObstacles()
-    {
-        List<int> randomList = generateRandomList();
-        for (int i = 0; i < randomList.Count; i++)
+    /*    private void GenerateObstacles()
         {
-            GameObject obstacle = Instantiate(obstaclePrefab, Vector3.zero, Quaternion.identity);
-            int cageNum = randomList[i];
-            obstacle.transform.SetParent(field.GetCages()[cageNum].transform, true);
-            field.GetCages()[cageNum].SetEmpty(false);
-            obstacle.GetComponent<Obstacle>().SetType("tree");
-            obstacle.GetComponent<Obstacle>().SetController(this);
-            obstacle.GetComponent<Obstacle>().SetCage(field.GetCages()[cageNum]);
-            obstacle.transform.localScale = obstaclePrefab.transform.localScale;
-            obstacles.Add(obstacle.GetComponent<Obstacle>());
+            List<int> randomList = generateRandomList();
+            for (int i = 0; i < randomList.Count; i++)
+            {
+                GameObject obstacle = Instantiate(obstaclePrefab, Vector3.zero, Quaternion.identity);
+                int cageNum = randomList[i];
+                obstacle.transform.SetParent(field.GetCages()[cageNum].transform, true);
+                field.GetCages()[cageNum].SetEmpty(false);
+                obstacle.GetComponent<Obstacle>().SetType("tree");
+                obstacle.GetComponent<Obstacle>().SetController(this);
+                obstacle.GetComponent<Obstacle>().SetCage(field.GetCages()[cageNum]);
+                obstacle.transform.localScale = obstaclePrefab.transform.localScale;
+                obstacles.Add(obstacle.GetComponent<Obstacle>());
 
+            }
+            SwitchToConstruct();
+        }*/
+
+    public void GenerateObstacles()
+    {
+        foreach(Cage c in field.GetCages())
+        {
+            if(c.GetType() == 1 || c.GetType() == 2)
+            {
+                GameObject obstacle = Instantiate(obstaclePrefab, Vector3.zero, Quaternion.identity);
+                obstacle.transform.SetParent(c.transform, true);
+                c.SetEmpty(false);
+                if(c.GetType() == 1)
+                {
+                    obstacle.GetComponent<Obstacle>().SetType("tree");
+                }
+                else
+                {
+                    obstacle.GetComponent<Obstacle>().SetType("stone");
+
+                }
+                obstacle.GetComponent<Obstacle>().SetController(this);
+                obstacle.GetComponent<Obstacle>().SetCage(c);
+                obstacle.transform.localScale = obstaclePrefab.transform.localScale;
+                obstacles.Add(obstacle.GetComponent<Obstacle>());
+            }
         }
+
         SwitchToConstruct();
     }
 

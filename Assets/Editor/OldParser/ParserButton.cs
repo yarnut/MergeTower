@@ -12,7 +12,7 @@ public class ParserButton : Editor
         CSVParser myScript = (CSVParser)target;
         if (GUILayout.Button("Parse"))
         {
-            myScript.parse();
+            myScript.Parse();
         }
     }
 

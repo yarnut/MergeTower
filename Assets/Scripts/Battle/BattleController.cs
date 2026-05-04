@@ -11,11 +11,28 @@ public class BattleController : MonoBehaviour, IBattleController
     [SerializeField] private Transform _fieldTransform;
     public event Action<bool> onBattleEnd;
     public event Action onBattleStart;
-    
+    [SerializeField] EnemieSpawner spawner;
+    [SerializeField] private int wave = 0;
+    [SerializeField] private int level = 0;
+
+    public void SetLevel(int curLevel)
+    {
+        level = curLevel;
+    }
+
+    public void SetWave(int curWave)
+    {
+        wave = curWave;
+    }
 
     public List<Unit> GetUnits() => units;
 
     public List<Spawn> GetSpawns() => spawns;
+
+    private void Start()
+    {
+        wave = 0;
+    }
 
     public void ResetController()
     {
@@ -26,15 +43,20 @@ public class BattleController : MonoBehaviour, IBattleController
                 Destroy(u.gameObject);
             }
         }
+        
         units = new List<Unit>();
         CheckSpawns();
+        foreach(Spawn spawn in spawns)
+        {
+            spawn.StopGenerating();
+        }
         totalEnemiesToSpawn = 10;
         onBattleStart?.Invoke();
     }
 
     private void CheckSpawns()
     {
-        for(int i = spawns.Count - 1; i >= 3; i--)
+        for(int i = spawns.Count - 1; i >= 0; i--)
         {
             spawns.RemoveAt(i);
         }
@@ -46,6 +68,7 @@ public class BattleController : MonoBehaviour, IBattleController
         {
             s.GenerateUnit();
         }
+        spawner.GetQueue(level, wave);
     }
 
     public void CheckBattleEnd()
@@ -64,7 +87,7 @@ public class BattleController : MonoBehaviour, IBattleController
                 friends++;
             }
         }
-        if((enemies == 0 && totalEnemiesToSpawn == 0) || friends == 0)
+        if((enemies == 0 && spawner.IsUnitQueueEmpty()) || friends == 0)
         {
             if(friends == 0)
             {
@@ -72,6 +95,7 @@ public class BattleController : MonoBehaviour, IBattleController
             }
             else
             {
+                wave++;
                 onBattleEnd.Invoke(false);
             }
             ResetController();

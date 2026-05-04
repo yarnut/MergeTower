@@ -11,4 +11,8 @@ public interface IBuildingMover
     public event Action OnBuildingMerged;
 
     public List<Building> GetBuildings();
+
+    public event Action<int> OnBuildsOnFieldCountChanged;
+
+    public int GetBuildsOnFieldCount();
 }

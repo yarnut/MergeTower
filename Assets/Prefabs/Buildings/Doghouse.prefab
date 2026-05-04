@@ -194,6 +194,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &766171341499314740
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,6 +208,7 @@ GameObject:
   - component: {fileID: 3446783463803439901}
   - component: {fileID: 4622595158448307788}
   - component: {fileID: 8876484321095338447}
+  - component: {fileID: 6306972593691876803}
   m_Layer: 0
   m_Name: Doghouse
   m_TagString: Untagged
@@ -248,9 +250,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b8f8a24a060604d8236a85630e5460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: 2
-  level: 1
-  power: 0
   levelText: {fileID: 0}
   isMovable: 0
   isMergable: 0
@@ -265,8 +264,18 @@ MonoBehaviour:
   - {fileID: -169214078032786673, guid: 182e2b59821092641b2e54b62bcc0d41, type: 3}
   - {fileID: -8784599563592419126, guid: 30495fa2889770f4bb6825a7d76732a4, type: 3}
   buildingSprite: {fileID: 3681295087093017373}
-  isSpawn: 0
-  scriptableObject: {fileID: 0}
+  isSpawn: 1
+  scriptableObject: {fileID: 11400000, guid: cae9e4ceed987e144973ebf7e5946137, type: 2}
+  id: 2
+  Technical_name: 
+  Game_name: 
+  type: 
+  level: 1
+  power: 0
+  HP: 0
+  cooldown: 0
+  limit: 0
+  income: 0
 --- !u!114 &3446783463803439901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -358,6 +367,23 @@ MonoBehaviour:
   HP: 0
   isEnemy: 0
   isWalking: 0
+--- !u!114 &6306972593691876803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766171341499314740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48840a890c4e6fd4c802e16aed2d54f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unitPrefabs:
+  - {fileID: 5419922721876694525, guid: bf75387843c5bc2498d700226ee52169, type: 3}
+  yetiPrefab: {fileID: 0}
+  yetiDogPrefab: {fileID: 0}
+  yetiArcherPrefab: {fileID: 0}
 --- !u!1 &2473757340785655765
 GameObject:
   m_ObjectHideFlags: 0
@@ -552,6 +578,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &2649498510456265174
 GameObject:
   m_ObjectHideFlags: 0
@@ -746,6 +773,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &4145936259931652877
 GameObject:
   m_ObjectHideFlags: 0
@@ -946,7 +974,7 @@ Transform:
   m_GameObject: {fileID: 6302367671575194471}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.53, y: -0.265, z: 0}
+  m_LocalPosition: {x: 0.562, y: -0.279, z: 0}
   m_LocalScale: {x: 0.39, y: 0.39, z: 0.39}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1119,6 +1147,7 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0
 --- !u!1 &8908243550769843275
 GameObject:
   m_ObjectHideFlags: 0
@@ -1145,7 +1174,7 @@ Transform:
   m_GameObject: {fileID: 8908243550769843275}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.532, y: -0.248, z: -0.1}
+  m_LocalPosition: {x: 0.577, y: -0.271, z: -0.1}
   m_LocalScale: {x: 0.375, y: 0.375, z: 0.375}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1313,3 +1342,4 @@ MonoBehaviour:
   blueColor: {r: 0, g: 0, b: 0, a: 0}
   greenColor: {r: 0, g: 0, b: 0, a: 0}
   redColor: {r: 0, g: 0, b: 0, a: 0}
+  type: 0

@@ -41,7 +41,7 @@ public class Building : MonoBehaviour
 
     private void Awake()
     {
-        scriptableObject = Resources.Load<BuildingScriptableObject>("BuildingsSO/" + id.ToString());
+     //   scriptableObject = Resources.Load<BuildingScriptableObject>("BuildingsSO/" + id.ToString());
     }
 
     public int GetID() => id;
@@ -61,15 +61,20 @@ public class Building : MonoBehaviour
     private void SetParams()
     {
         int l = level - 1;
-        id = scriptableObject.GetID();
-        Technical_name = scriptableObject.GetTechnical_name();
-        Game_name = scriptableObject.GetGame_name();
-        type = scriptableObject.GetType()[l];
-        power = scriptableObject.GetPower()[l];
-        HP = scriptableObject.GetHP()[l];
-        cooldown = scriptableObject.GetCooldown()[l];
-        limit = scriptableObject.GetLimit()[l];
-        income = scriptableObject.GetIncome()[l];
+        Dictionary<string, object> parameters = scriptableObject.GetParameters(id);
+
+     //   string strID = (string)parameters["id"];
+        id = (int)parameters["id"];
+        print("tech name = " + parameters["Technical_name"]);
+        Technical_name = (string)parameters["Technical_name"];
+        Game_name = (string)parameters["Game_name"];
+        type = ((List<string>)parameters["type"])[l];
+        power = ((List<float>)parameters["power"])[l];
+        HP = ((List<float>)parameters["HP"])[l];
+        cooldown = ((List<float>)parameters["cooldown"])[l];
+        limit = ((List<int>)parameters["limit"])[l];
+        income = ((List<float>)parameters["income"])[l];
+
     }
 
     public void SetHighScale(bool high)

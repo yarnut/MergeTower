@@ -24,4 +24,6 @@ public interface IBattleController
     public void SetFieldTransform(Transform transform);
 
     public Transform GetFieldTransform();
+
+    public void SetLevel(int curLevel);
 }
